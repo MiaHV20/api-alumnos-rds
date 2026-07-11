@@ -9,20 +9,6 @@ provider:
   iam:
     role: arn:aws:iam::324357709226:role/LabRole
   environment:
-    DB_HOST: /rds_mysql_alumnos/punto_enlace
-    DB_USER: user_${sls:stage}
-    DB_PASSWORD: /rds_mysql_alumnos/user_${sls:stage}/password
+    SECRET_NAME: rds/alumnos/${sls:stage}
+    DB_HOST: alumnos.cdx9lhjjbazg.us-east-1.rds.amazonaws.com
     DB_NAME: ${sls:stage}
-
-functions:
-  listar:
-    handler: ListarAlumnos.lambda_handler
-    package:
-      include:
-        - ./**  # Incluir todo el contenido del directorio
-    events:
-      - http:
-          path: /alumnos/listar
-          method: get
-          cors: true
-          integration: lambda
